@@ -130,3 +130,4 @@ pkg:gem/xctest_list
 pkg:githubactions/actions/checkout
 pkg:githubactions/actions/create-github-app-token
 pkg:githubactions/actions/dependency-review-action
+pkg:githubactions/ruby/setup-ruby
