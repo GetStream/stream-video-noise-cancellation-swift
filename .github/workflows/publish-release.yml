@@ -11,6 +11,8 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  id-token: write # to sign the attestation
+  attestations: write # to store it
 
 jobs:
   release:
@@ -57,3 +59,9 @@ jobs:
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
           APPSTORE_API_KEY: ${{ secrets.APPSTORE_API_KEY }}
         run: bundle exec fastlane publish_release version:${{ env.RELEASE_VERSION }} --verbose
+      - name: Attest the release asset
+        # Signs a build provenance attestation for the zip the release lane published.
+        # Check it with: gh attestation verify StreamVideoNoiseCancellation.xcframework.zip --repo GetStream/stream-video-noise-cancellation-swift
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: StreamVideoNoiseCancellation.xcframework.zip
