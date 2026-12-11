@@ -29,7 +29,7 @@ lane :publish_release do |options|
     changelog: "#{sdk_name} v#{options[:version]}",
     upload_assets: [zip_path]
   )
-  clean_products
+  # The zip stays for the workflow to attest. clean_products at the start of the next run removes it.
 end
 
 lane :build_xcframework do
